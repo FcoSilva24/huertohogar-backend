@@ -1,0 +1,27 @@
+# ============================================================
+# Servicio systemd del backend de Huerto Hogar
+# Copiar a: /etc/systemd/system/huertohogar.service
+#
+# systemd arranca el .jar al encender la instancia, lo reinicia si
+# se cae y guarda sus mensajes (ver con: journalctl -u huertohogar).
+# ============================================================
+
+[Unit]
+Description=Huerto Hogar - backend Spring Boot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/huertohogar
+# Variables de entorno (conexion a RDS, secreto JWT...). Solo root puede leer este archivo.
+EnvironmentFile=/etc/huertohogar.env
+# -Xmx512m: la instancia t2.micro / t3.micro tiene 1 GB de RAM
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -jar /opt/huertohogar/app.jar
+# 143 = Java termino porque systemd le pidio detenerse (no es un error)
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

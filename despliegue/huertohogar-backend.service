@@ -1,0 +1,22 @@
+# Copiar a /etc/systemd/system/huertohogar-backend.service (luego: chmod 600)
+[Unit]
+Description=Microservicio huertohogar-backend (Spring Boot)
+After=network.target
+
+[Service]
+User=springapp
+WorkingDirectory=/opt/huertohogar-backend
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -jar /opt/huertohogar-backend/app.jar
+SuccessExitStatus=143
+Restart=always
+RestartSec=10
+Environment=SPRING_PROFILES_ACTIVE=prod
+# Conexion a RDS: completar solo en el servidor, nunca en GitHub
+Environment="DB_URL=jdbc:mysql://ENDPOINT-RDS:3306/huertohogar?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago"
+Environment="DB_USUARIO=admin"
+Environment="DB_CONTRASENA=CLAVE-DE-RDS"
+# Secreto propio para los JWT: openssl rand -base64 48
+Environment="JWT_SECRETO=SECRETO-GENERADO"
+
+[Install]
+WantedBy=multi-user.target
