@@ -28,13 +28,13 @@ public class UsuarioService {
         return usuarios.findAll().stream().map(UsuarioDto::desde).toList();
     }
 
-    // El administrador no puede cambiarse su propio rol.
+    // El administrador no puede cambiarse su propio rol
     public UsuarioDto cambiarRol(Long id, Rol nuevoRol, String correoQuienPide) {
         Usuario usuario = buscar(id);
         impedirQueSeaElMismo(usuario, correoQuienPide, "cambiar tu propio rol");
 
         usuario.setRol(nuevoRol);
-        // Se anulan sus tokens porque cambio el rol.
+        // Se anulan sus tokens porque cambio el rol
         usuario.invalidarTokens();
         return UsuarioDto.desde(usuario);
     }

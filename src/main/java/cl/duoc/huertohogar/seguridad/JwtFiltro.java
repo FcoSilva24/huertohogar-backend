@@ -16,8 +16,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
-// Corre en cada peticion: lee el token, lo verifica y carga al usuario.
-// El rol se toma de la base, no del token. Sin token, la peticion sigue anonima.
+// Corre en cada peticion: lee el token, lo verifica y carga al usuario
+// El rol se toma de la base, no del token; sin token, la peticion sigue anonima
 public class JwtFiltro extends OncePerRequestFilter {
     private static final String PREFIJO = "Bearer ";
 
@@ -49,7 +49,7 @@ public class JwtFiltro extends OncePerRequestFilter {
                             SecurityContextHolder.getContext().setAuthentication(autenticacion);
                         });
             } catch (JwtException | IllegalArgumentException e) {
-                // Token vencido o alterado: la peticion sigue como anonima.
+                // Token vencido o alterado: la peticion sigue como anonima
                 SecurityContextHolder.clearContext();
             }
         }

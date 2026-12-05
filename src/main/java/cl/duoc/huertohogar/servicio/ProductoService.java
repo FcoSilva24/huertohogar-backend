@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-// El controlador llama al servicio y el servicio a los repositorios.
+// El controlador llama al servicio y el servicio a los repositorios
 @Service
 @Transactional
 public class ProductoService {
@@ -63,7 +63,7 @@ public class ProductoService {
         return ProductoDto.desde(productos.save(nuevo));
     }
 
-    // El codigo no cambia: es la llave primaria.
+    // El codigo no cambia: es la llave primaria
     public ProductoDto actualizar(String codigo, ProductoRequest datos) {
         Producto producto = buscar(codigo);
 
@@ -77,7 +77,7 @@ public class ProductoService {
         return ProductoDto.desde(producto);
     }
 
-    // No se borra si ya se vendio, para no perder el historial.
+    // No se borra si ya se vendio, para no perder el historial
     public void eliminar(String codigo) {
         Producto producto = buscar(codigo);
 

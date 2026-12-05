@@ -3,7 +3,7 @@ package cl.duoc.huertohogar.dto;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-// Formato comun de errores: mensaje y, si falla una validacion, los campos.
+// Formato comun de errores: mensaje y, si falla una validacion, los campos
 public record ErrorRespuesta(
         int estado,
         String mensaje,

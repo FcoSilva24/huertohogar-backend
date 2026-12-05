@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-// Convierte las excepciones en JSON con el codigo HTTP correcto.
+// Convierte las excepciones en JSON con el codigo HTTP correcto
 @RestControllerAdvice
 public class ManejadorGlobalExcepciones {
     @ExceptionHandler(RecursoNoEncontradoException.class)
@@ -30,7 +30,7 @@ public class ManejadorGlobalExcepciones {
         return responder(HttpStatus.UNAUTHORIZED, e.getMessage());
     }
 
-    // Fallo una validacion del DTO (@NotBlank, @Size...) -> 400.
+    // Fallo una validacion del DTO (@NotBlank, @Size) -> 400
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorRespuesta> validacion(MethodArgumentNotValidException e) {
         Map<String, String> campos = new LinkedHashMap<>();
@@ -42,7 +42,7 @@ public class ManejadorGlobalExcepciones {
                 .body(ErrorRespuesta.de(HttpStatus.BAD_REQUEST.value(), mensaje, campos));
     }
 
-    // JSON mal formado o con un valor imposible -> 400.
+    // JSON mal formado o con un valor imposible -> 400
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorRespuesta> jsonInvalido(HttpMessageNotReadableException e) {
         return responder(HttpStatus.BAD_REQUEST, "El cuerpo de la peticion no tiene el formato esperado.");

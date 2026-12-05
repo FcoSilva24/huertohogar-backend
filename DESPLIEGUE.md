@@ -53,7 +53,7 @@ No se instala `mysql-server`: la base está en RDS.
 En tu PC (PowerShell, carpeta `huertohogar-backend`):
 
 ```powershell
-.\mvnw.cmd clean package -DskipTests
+mvn clean package -DskipTests
 $llave = "RUTA\A\tu-llave.pem"
 scp -i $llave target\huertohogar-backend-1.0.0.jar ubuntu@IP-PUBLICA:/opt/huertohogar-backend/app.jar
 ```

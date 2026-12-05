@@ -9,7 +9,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-// Guarda el precio del momento de la compra.
+// Guarda el precio del momento de la compra
 @Entity
 @Table(name = "detalle_pedido")
 public class DetallePedido {

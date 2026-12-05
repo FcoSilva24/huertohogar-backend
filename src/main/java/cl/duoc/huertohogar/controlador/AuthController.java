@@ -19,8 +19,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-// Login, registro, renovacion y cierre de sesion.
-// Authentication = usuario que dejo JwtFiltro; getName() devuelve su correo.
+// Login, registro, renovacion y cierre de sesion
+// Authentication = usuario que dejo JwtFiltro; getName() devuelve su correo
 @RestController
 @RequestMapping("/api/v1/auth")
 @Tag(name = "Autenticacion", description = "Registro, login y manejo de tokens JWT")

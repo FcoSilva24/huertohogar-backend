@@ -7,7 +7,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-// Tabla productos. Muchos productos pertenecen a una categoria.
+// Tabla productos; muchos productos pertenecen a una categoria
 @Entity
 @Table(name = "productos")
 public class Producto {
@@ -18,7 +18,7 @@ public class Producto {
     @Column(nullable = false, length = 100)
     private String nombre;
 
-    // Llave foranea: columna categoria_codigo.
+    // Llave foranea: columna categoria_codigo
     @ManyToOne(optional = false)
     @JoinColumn(name = "categoria_codigo")
     private Categoria categoria;

@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-// El cliente del pedido sale del token, no del cuerpo de la peticion.
+// El cliente del pedido sale del token, no del cuerpo de la peticion
 @RestController
 @RequestMapping("/api/v1/pedidos")
 @Tag(name = "Pedidos", description = "Compra del carrito e historial")

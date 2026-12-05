@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-// Carga productos y cuentas de prueba solo si las tablas estan vacias.
+// Carga productos y cuentas de prueba solo si las tablas estan vacias
 @Component
 public class DatosIniciales implements CommandLineRunner {
     private final CategoriaRepository categorias;

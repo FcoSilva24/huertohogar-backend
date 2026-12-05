@@ -8,7 +8,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import org.springframework.context.annotation.Configuration;
 
-// Swagger: titulo de la API y boton Authorize para pegar el token.
+// Swagger: titulo de la API y boton Authorize para pegar el token
 @Configuration
 @OpenAPIDefinition(
         info = @Info(

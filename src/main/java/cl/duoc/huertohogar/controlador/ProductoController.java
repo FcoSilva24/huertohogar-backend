@@ -23,7 +23,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 import java.util.List;
 
-// CRUD de productos: GET lee, POST crea, PUT actualiza, DELETE elimina.
+// CRUD de productos: GET lee, POST crea, PUT actualiza, DELETE elimina
 @RestController
 @RequestMapping("/api/v1/productos")
 @Tag(name = "Productos", description = "Catalogo de la tienda (CRUD)")
@@ -47,17 +47,17 @@ public class ProductoController {
     }
 
     @PostMapping
-    @Operation(summary = "Crea un producto. Requiere ADMINISTRADOR o VENDEDOR.")
+    @Operation(summary = "Crea un producto. Requiere ADMINISTRADOR.")
     public ResponseEntity<ProductoDto> crear(@Valid @RequestBody ProductoRequest datos) {
         ProductoDto creado = productoService.crear(datos);
-        // 201 Created con la cabecera Location del producto nuevo.
+        // 201 Created con la cabecera Location del producto nuevo
         URI ubicacion = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{codigo}").buildAndExpand(creado.codigo()).toUri();
         return ResponseEntity.created(ubicacion).body(creado);
     }
 
     @PutMapping("/{codigo}")
-    @Operation(summary = "Actualiza un producto. Requiere ADMINISTRADOR o VENDEDOR.")
+    @Operation(summary = "Actualiza un producto. Requiere ADMINISTRADOR.")
     public ProductoDto actualizar(@PathVariable("codigo") String codigo, @Valid @RequestBody ProductoRequest datos) {
         return productoService.actualizar(codigo, datos);
     }
