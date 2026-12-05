@@ -24,7 +24,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.io.IOException;
 import java.util.List;
 
-// Reglas de acceso de toda la API: quien puede usar cada endpoint.
+// Reglas de acceso de toda la API: quien puede usar cada endpoint
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -38,10 +38,10 @@ public class SecurityConfig {
                                                  UsuarioRepository usuarioRepository,
                                                  ObjectMapper objectMapper) throws Exception {
         http
-                // CSRF no aplica: el token va en la cabecera, no en cookies.
+                // CSRF no aplica: el token va en la cabecera, no en cookies
                 .csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
-                // STATELESS: el servidor no guarda sesiones.
+                // STATELESS: el servidor no guarda sesiones
                 .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(reglas -> reglas
                         .requestMatchers("/error").permitAll()
@@ -52,16 +52,16 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT, "/api/v1/productos/**").hasRole(ADMIN)
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/productos/**").hasRole(ADMIN)
                         .requestMatchers(HttpMethod.GET, "/api/v1/pedidos").hasAnyRole(ADMIN, VENDEDOR)
-                        // Comprar: el vendedor solo mira productos y pedidos.
+                        // Comprar: el vendedor solo mira productos y pedidos
                         .requestMatchers(HttpMethod.POST, "/api/v1/pedidos").hasAnyRole(ADMIN, CLIENTE)
                         .requestMatchers("/api/v1/usuarios/**").hasRole(ADMIN)
-                        // Todo lo demas exige sesion.
+                        // Todo lo demas exige sesion
                         .anyRequest().authenticated())
                 .exceptionHandling(errores -> errores
-                        // 401: sin token o vencido.
+                        // 401: sin token o vencido
                         .authenticationEntryPoint((req, res, e) -> escribirError(objectMapper, res, 401,
                                 "Debes iniciar sesion para acceder a este recurso."))
-                        // 403: con sesion, pero sin el rol necesario.
+                        // 403: con sesion, pero sin el rol necesario
                         .accessDeniedHandler((req, res, e) -> escribirError(objectMapper, res, 403,
                                 "Tu perfil no tiene permiso para realizar esta accion.")))
                 .addFilterBefore(new JwtFiltro(jwtService, usuarioRepository),
@@ -70,13 +70,13 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // BCrypt: hash con sal aleatoria.
+    // BCrypt: hash con sal aleatoria
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // CORS: permite que React (localhost:5173) llame al backend en desarrollo.
+    // CORS: permite que React (localhost:5173) llame al backend en desarrollo
     @Bean
     public CorsConfigurationSource corsConfigurationSource(@Value("${app.cors.origenes}") List<String> origenes) {
         CorsConfiguration config = new CorsConfiguration();

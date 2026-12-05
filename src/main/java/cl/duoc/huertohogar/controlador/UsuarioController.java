@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-// Todo este controlador es solo para ADMINISTRADOR (ver SecurityConfig).
+// Todo este controlador es solo para ADMINISTRADOR (ver SecurityConfig)
 @RestController
 @RequestMapping("/api/v1/usuarios")
 @Tag(name = "Usuarios", description = "Gestion de cuentas y roles (solo ADMINISTRADOR)")

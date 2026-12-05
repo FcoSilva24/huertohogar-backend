@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-// Si falla una validacion, Spring responde 400 antes de llegar al servicio.
+// Si falla una validacion, Spring responde 400 antes de llegar al servicio
 public record ProductoRequest(
         @NotBlank(message = "El codigo es obligatorio.")
         @Size(max = 10, message = "El codigo no puede superar los 10 caracteres.")

@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-// Pruebas de la regla de envio.
+// Pruebas de la regla de envio
 class PedidoServiceTest {
     @Test
     void cobraEnvioBajoVeinteMil() {

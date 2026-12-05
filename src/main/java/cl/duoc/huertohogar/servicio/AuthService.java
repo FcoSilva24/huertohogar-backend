@@ -35,7 +35,7 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    // Desde el registro publico siempre nace como CLIENTE.
+    // Desde el registro publico siempre nace como CLIENTE
     public UsuarioDto registrar(RegistroRequest datos) {
         String correo = datos.correo().trim().toLowerCase();
 
@@ -53,7 +53,7 @@ public class AuthService {
         return UsuarioDto.desde(usuarios.save(nuevo));
     }
 
-    // Mismo mensaje si falla el correo o la clave: no revela que correos existen.
+    // Mismo mensaje si falla el correo o la clave: no revela que correos existen
     public AuthResponse iniciarSesion(LoginRequest datos) {
         Usuario usuario = usuarios.findByCorreoIgnoreCase(datos.correo().trim())
                 .filter(u -> passwordEncoder.matches(datos.contrasena(), u.getContrasena()))
@@ -62,7 +62,7 @@ public class AuthService {
         return emitirTokens(usuario);
     }
 
-    // Cambia un refresh token valido por tokens nuevos.
+    // Cambia un refresh token valido por tokens nuevos
     public AuthResponse renovar(String refreshToken) {
         Claims claims;
         try {
@@ -78,10 +78,10 @@ public class AuthService {
         return emitirTokens(usuario);
     }
 
-    // Anula todos los tokens del usuario.
+    // Anula todos los tokens del usuario
     public void cerrarSesion(String correo) {
         buscar(correo).invalidarTokens();
-        // Sin save(): JPA guarda el cambio al terminar la transaccion.
+        // Sin save(): JPA guarda el cambio al terminar la transaccion
     }
 
     @Transactional(readOnly = true)

@@ -9,7 +9,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// La contrasena se guarda como hash BCrypt, nunca en texto plano.
+// La contrasena se guarda como hash BCrypt, nunca en texto plano
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
@@ -29,12 +29,12 @@ public class Usuario {
     @Column(nullable = false, length = 100)
     private String contrasena;
 
-    // Guarda el rol como texto ("CLIENTE"), no como numero.
+    // Guarda el rol como texto ("CLIENTE"), no como numero
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Rol rol;
 
-    // Al cerrar sesion sube en 1 y anula los tokens anteriores.
+    // Al cerrar sesion sube en 1 y anula los tokens anteriores
     @Column(nullable = false)
     private int versionToken = 0;
 

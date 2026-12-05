@@ -5,7 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// Tabla categorias: frutas, verduras y organicos.
+// Tabla categorias: frutas, verduras y organicos
 @Entity
 @Table(name = "categorias")
 public class Categoria {
@@ -16,7 +16,7 @@ public class Categoria {
     @Column(nullable = false, length = 60)
     private String nombre;
 
-    // JPA necesita un constructor vacio.
+    // JPA necesita un constructor vacio
     protected Categoria() {
     }
 

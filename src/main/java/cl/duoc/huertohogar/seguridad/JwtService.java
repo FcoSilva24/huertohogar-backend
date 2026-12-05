@@ -13,8 +13,8 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.UUID;
 
-// Genera y verifica los JWT, firmados con HMAC-SHA256.
-// Acceso: 15 min. Refresco: 7 dias, solo para pedir uno nuevo.
+// Genera y verifica los JWT, firmados con HMAC-SHA256
+// Acceso: 15 min y refresco: 7 dias, solo para pedir uno nuevo
 @Service
 public class JwtService {
     public static final String TIPO_ACCESO = "acceso";
@@ -31,7 +31,7 @@ public class JwtService {
     public JwtService(@Value("${jwt.secreto}") String secreto,
                       @Value("${jwt.expiracion-acceso-ms}") long expiracionAccesoMs,
                       @Value("${jwt.expiracion-refresco-ms}") long expiracionRefrescoMs) {
-        // HMAC-SHA256 exige una clave de al menos 256 bits.
+        // HMAC-SHA256 exige una clave de al menos 256 bits
         this.clave = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secreto));
         this.expiracionAccesoMs = expiracionAccesoMs;
         this.expiracionRefrescoMs = expiracionRefrescoMs;
@@ -63,7 +63,7 @@ public class JwtService {
                 .compact();
     }
 
-    // Verifica firma, vencimiento y tipo; si algo falla lanza JwtException.
+    // Verifica firma, vencimiento y tipo; si algo falla lanza JwtException
     public Claims validar(String token, String tipoEsperado) {
         Claims claims = Jwts.parser()
                 .verifyWith(clave)
@@ -71,14 +71,14 @@ public class JwtService {
                 .parseSignedClaims(token)
                 .getPayload();
 
-        // Un token de refresco no sirve como token de acceso, ni al reves.
+        // Un token de refresco no sirve como token de acceso, ni al reves
         if (!tipoEsperado.equals(claims.get(CLAIM_TIPO, String.class))) {
             throw new JwtException("El token no es del tipo esperado.");
         }
         return claims;
     }
 
-    // Vale solo si su version coincide con la del usuario (el logout la sube).
+    // Vale solo si su version coincide con la del usuario (el logout la sube)
     public boolean versionVigente(Claims claims, Usuario usuario) {
         Integer version = claims.get(CLAIM_VERSION, Integer.class);
         return version != null && version == usuario.getVersionToken();

@@ -20,8 +20,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-// Reglas de la compra: stock, precio desde la base, envio y descuento de stock.
-// @Transactional: si una linea falla, no se guarda nada.
+// Reglas de la compra: stock, precio desde la base, envio y descuento de stock
+// @Transactional: si una linea falla, no se guarda nada
 @Service
 @Transactional
 public class PedidoService {
@@ -42,7 +42,7 @@ public class PedidoService {
         Usuario cliente = usuarios.findByCorreoIgnoreCase(correoCliente)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el usuario " + correoCliente + "."));
 
-        // El mismo producto en dos lineas: se suman las cantidades.
+        // El mismo producto en dos lineas: se suman las cantidades
         Map<String, Integer> cantidades = new LinkedHashMap<>();
         for (LineaPedidoRequest linea : datos.lineas()) {
             cantidades.merge(linea.codigo().trim().toUpperCase(), linea.cantidad(), Integer::sum);
@@ -85,7 +85,7 @@ public class PedidoService {
         return pedidos.findAllByOrderByFechaDesc().stream().map(PedidoDto::desde).toList();
     }
 
-    // Envio de $2.000, gratis desde $20.000.
+    // Envio de $2.000, gratis desde $20.000
     public static int calcularEnvio(int subtotal) {
         return subtotal >= MONTO_ENVIO_GRATIS ? 0 : COSTO_ENVIO;
     }

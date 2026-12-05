@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-// cascade ALL: al guardar el pedido se guardan tambien sus lineas.
+// cascade ALL: al guardar el pedido se guardan tambien sus lineas
 @Entity
 @Table(name = "pedidos")
 public class Pedido {
@@ -50,7 +50,7 @@ public class Pedido {
         this.fecha = fecha;
     }
 
-    // Mantiene la relacion en los dos lados.
+    // Mantiene la relacion en los dos lados
     public void agregarDetalle(DetallePedido detalle) {
         detalle.setPedido(this);
         detalles.add(detalle);

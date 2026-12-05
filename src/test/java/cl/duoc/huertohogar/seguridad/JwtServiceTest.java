@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Pruebas de JWT, sin Spring ni base de datos.
+// Pruebas de JWT, sin Spring ni base de datos
 class JwtServiceTest {
     private static final String SECRETO = "Q8vhaaklUFsCSo6gbJSJOSGnXJYdojywuZoWYRYHno4k5tEeS0l5dO5f9XDH4spE";
 
@@ -28,7 +28,7 @@ class JwtServiceTest {
 
     @Test
     void unTokenAlteradoSeRechaza() {
-        // Copia el contenido de un token de admin con otra firma: debe rechazarse.
+        // Copia el contenido de un token de admin con otra firma: debe rechazarse
         Usuario admin = new Usuario("Francisco", "Silva", "admin@duoc.cl", "hash", Rol.ADMINISTRADOR);
         String[] partesCliente = jwtService.generarTokenAcceso(cliente).split("\\.");
         String[] partesAdmin = jwtService.generarTokenAcceso(admin).split("\\.");
